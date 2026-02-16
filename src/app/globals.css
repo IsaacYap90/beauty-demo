@@ -1,13 +1,15 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 @theme {
   --color-rose-gold: #B76E79;
-  --color-rose-gold-light: #D4A0A7;
-  --color-blush: #FFF0F0;
-  --color-cream: #FFF8F6;
+  --color-rose-light: #E8C4C8;
+  --color-blush: #FDF2F0;
+  --color-cream: #FFF9F7;
   --color-charcoal: #2D2D2D;
-  --color-soft-pink: #F8E8E8;
+  --color-pink-soft: #F5E6E0;
+  --color-pink-accent: #D4919A;
+  --font-serif: Georgia, Cambria, serif;
+  --font-sans: Inter, system-ui, sans-serif;
 }
 
 html {
@@ -15,17 +17,23 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  background: #ffffff;
+}
+
+::selection {
+  background: var(--color-rose-light);
   color: var(--color-charcoal);
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Playfair Display', Georgia, serif;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-.text-gradient {
-  background: linear-gradient(to right, #B76E79, #D4A0A7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(183,110,121,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
 }
